@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import SectionWrapper from './SectionWrapper';
+import ProjectPreview from './ProjectPreview';
 import '../assets/styles/Projects.scss';
 
 type Pillar = 'NLP & RAG' | 'Healthcare & Clinical' | 'Security & ORAM' | 'Dashboards & .NET' | 'Developer Tools';
@@ -155,7 +156,7 @@ const Projects: React.FC = () => {
         <div className="projects__grid">
           {filtered.map((project) => (
             <article key={project.name} className="projects__card">
-              <h3><a href={`#project/${encodeURIComponent(project.name)}`}>{project.name}</a></h3>
+              <ProjectPreview name={project.name} website={project.website}/><h3><a href={`#project/${encodeURIComponent(project.name)}`}>{project.name}</a></h3>
               <p className="projects__pillar">{project.pillar}</p>
               <p className="projects__description">{project.description}</p>
               <div className="projects__tech">
