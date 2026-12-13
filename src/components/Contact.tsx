@@ -7,10 +7,9 @@ const Contact: React.FC = () => {
     <SectionWrapper id="contact" className="contact">
       <div className="container contact__inner">
         <div>
-          <h2 className="section-title">Let&apos;s Build Something Wild</h2>
+          <h2 className="section-title">Get in touch</h2>
           <p className="section-subtitle">
-            Open to <strong>internships, research collaborations,</strong> and{' '}
-            <strong>industry projects</strong> where ML, systems and UX collide.
+            Open to software engineering and applied AI opportunities, and research collaborations.
           </p>
         </div>
 

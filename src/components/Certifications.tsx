@@ -8,7 +8,7 @@ const Certifications: React.FC = () => {
       <div className="container">
         <h2 className="section-title">Certifications</h2>
         <p className="section-subtitle">
-          Proof that I enjoy structured learning almost as much as building chaotic side-projects.
+          Courses and certifications from my technical learning.
         </p>
 
         <div className="certs__grid">

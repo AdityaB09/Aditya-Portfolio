@@ -8,8 +8,7 @@ const Publications: React.FC = () => {
       <div className="container">
         <h2 className="section-title">Publications & Research</h2>
         <p className="section-subtitle">
-          I love turning experiments into <strong>peer-reviewed work</strong> – and building tools
-          that make those experiments easier to understand.
+          Published work, surveys and ongoing research.
         </p>
 
         <div className="publications__grid">

@@ -1,42 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-
-interface SectionWrapperProps {
-  id: string;
-  className?: string;
-  children: React.ReactNode;
+import React from 'react';
+interface Props { id: string; className?: string; children: React.ReactNode; }
+export default function SectionWrapper({id, className='', children}: Props) {
+  return <section id={id} className={`section ${className}`} data-reveal>{children}</section>;
 }
-
-const SectionWrapper: React.FC<SectionWrapperProps> = ({ id, className = '', children }) => {
-  const ref = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section
-      id={id}
-      ref={ref}
-      className={`section section--animated ${visible ? 'section--visible' : ''} ${className}`}
-    >
-      {children}
-    </section>
-  );
-};
-
-export default SectionWrapper;

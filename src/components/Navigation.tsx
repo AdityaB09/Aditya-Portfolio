@@ -1,68 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React,{useEffect,useRef,useState} from 'react';
+import {PROJECTS} from './Projects';
 import '../assets/styles/Navigation.scss';
-
-const sections = [
-  { id: 'top', label: 'Home' },
-  { id: 'expertise', label: 'Expertise' },
-  { id: 'history', label: 'History' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'publications', label: 'Research' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'contact', label: 'Contact' },
-];
-
-const Navigation: React.FC = () => {
-  const [active, setActive] = useState<string>('top');
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 32);
-
-      let current = 'top';
-      sections.forEach((section) => {
-        const el = document.getElementById(section.id);
-        if (!el) return;
-        const top = el.getBoundingClientRect().top;
-        if (top <= 120) current = section.id;
-      });
-      setActive(current);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  return (
-    <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
-      <div className="nav__inner">
-        <div className="nav__brand" onClick={() => scrollTo('top')}>
-          <span className="nav__logo">AB</span>
-          <span className="nav__name">Aditya Bagayatkar</span>
-        </div>
-        <nav className="nav__menu">
-          {sections.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              className={`nav__link ${active === section.id ? 'nav__link--active' : ''}`}
-              onClick={() => scrollTo(section.id)}
-            >
-              <span>{section.label}</span>
-              <span className="nav__link-indicator" />
-            </button>
-          ))}
-        </nav>
-      </div>
-    </header>
-  );
-};
-
-export default Navigation;
+const sections=[['work','Work'],['history','Experience'],['publications','Research'],['about','About'],['contact','Contact']];
+export default function Navigation({dark,toggle}:{dark:boolean;toggle:()=>void}){
+ const [open,setOpen]=useState(false),[query,setQuery]=useState('');const dialog=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();const d=dialog.current;if(d?.open)d.close();else d?.showModal()}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[]);
+ const links=[...sections.map(([id,label])=>({label,href:'#'+id})),...PROJECTS.map(p=>({label:p.name,href:'#project/'+encodeURIComponent(p.name)})),{label:'All projects',href:'#projects'},{label:'Technical toolkit',href:'#expertise'},{label:'Certifications',href:'#certifications'}];
+ return <header className="nav"><div className="nav__inner"><a className="nav__brand" href="#top"><span className="nav__logo">AB</span><span>Aditya Bagayatkar</span></a><nav aria-label="Primary" className={open?'nav__menu open':'nav__menu'}>{sections.map(([id,label])=><a key={id} href={'#'+id} onClick={()=>setOpen(false)}>{label}</a>)}</nav><div className="nav__actions"><button onClick={()=>{setQuery('');dialog.current?.showModal()}} aria-label="Search portfolio">⌕ <span>Ctrl K</span></button><button onClick={toggle} aria-label="Toggle color theme">{dark?'☀':'☾'}</button><button className="menu-toggle" aria-expanded={open} onClick={()=>setOpen(v=>!v)} aria-label="Toggle navigation">☰</button></div></div><dialog ref={dialog} className="search-dialog"><div className="search-head"><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a project or section" aria-label="Search portfolio"/><button onClick={()=>dialog.current?.close()} aria-label="Close search">×</button></div>{links.filter(l=>l.label.toLowerCase().includes(query.toLowerCase())).map(l=><a key={l.href} href={l.href} onClick={()=>dialog.current?.close()}>{l.label} ↗</a>)}</dialog></header>;
+}

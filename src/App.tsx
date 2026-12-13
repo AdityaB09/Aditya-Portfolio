@@ -1,33 +1,14 @@
-import React from 'react';
-import Navigation from './components/Navigation';
-import Header from './components/Header';
-import Expertise from './components/Expertise';
-import History from './components/History';
-import Projects from './components/Projects';
-import Publications from './components/Publications';
-import Certifications from './components/Certifications';
-import Contact from './components/Contact';
-
+import React,{useEffect,useRef,useState} from 'react';
+import Navigation from './components/Navigation';import Header from './components/Header';import Expertise from './components/Expertise';import History from './components/History';import Projects,{PROJECTS} from './components/Projects';import Publications from './components/Publications';import Certifications from './components/Certifications';import Contact from './components/Contact';import Showcase from './components/Showcase';
+import gsap from 'gsap';import {ScrollTrigger} from 'gsap/ScrollTrigger';import Lenis from 'lenis';
 import './assets/styles/App.scss';
-
-const App: React.FC = () => {
-  return (
-    <div className="app-root" id="top">
-      <Navigation />
-      <main>
-        <Header />
-        <Expertise />
-        <History />
-        <Projects />
-        <Publications />
-        <Certifications />
-        <Contact />
-      </main>
-      <footer className="footer">
-        <p>© {new Date().getFullYear()} Aditya Bagayatkar • Built with React & TypeScript</p>
-      </footer>
-    </div>
-  );
-};
-
-export default App;
+const statement="I enjoy getting into the why of things. Even when something works, I get curious about how it works, what could be better, and what I can learn from it.";
+export default function App(){
+ const [dark,setDark]=useState(()=>{try{return localStorage.getItem('portfolio-theme')!=='light'}catch{return true}}),[hash,setHash]=useState(window.location.hash);const root=useRef<HTMLDivElement>(null);
+ useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}},[dark]);
+ useEffect(()=>{const fn=()=>setHash(window.location.hash);window.addEventListener('hashchange',fn);return()=>window.removeEventListener('hashchange',fn)},[]);
+ let name='';try{if(hash.startsWith('#project/'))name=decodeURIComponent(hash.slice(9))}catch{}const project=PROJECTS.find(p=>p.name===name);
+ useEffect(()=>{if(project)window.scrollTo(0,0);else if(hash&&!hash.startsWith('#project/')){const id=hash.slice(1);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView())}},[project,hash]);
+ useEffect(()=>{if(project||!root.current||matchMedia('(prefers-reduced-motion: reduce)').matches)return;gsap.registerPlugin(ScrollTrigger);const lenis=new Lenis({lerp:.12});lenis.on('scroll',ScrollTrigger.update);const tick=(t:number)=>lenis.raf(t*1000);gsap.ticker.add(tick);const ctx=gsap.context(()=>{gsap.from('.hero__left > *',{y:16,opacity:0,duration:.75,stagger:.08,clearProps:'all'});gsap.utils.toArray<HTMLElement>('[data-reveal] h2, .history__item, .publications__card').forEach(el=>gsap.from(el,{y:18,opacity:.35,duration:.65,scrollTrigger:{trigger:el,start:'top 90%',once:true},clearProps:'all'}));gsap.utils.toArray<HTMLElement>('.statement span').forEach((el,i,a)=>gsap.fromTo(el,{opacity:.35},{opacity:1,scrollTrigger:{trigger:'.statement',start:`top ${85-i/a.length*35}%`,end:`top ${80-i/a.length*35}%`,scrub:true}}))},root);const fine=matchMedia('(pointer:fine) and (hover:hover)').matches;const magnets=Array.from(document.querySelectorAll<HTMLElement>('.mag'));const magnet=(e:PointerEvent)=>{const el=e.currentTarget as HTMLElement,r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.13,y:(e.clientY-r.top-r.height/2)*.18,duration:.25})};const reset=(e:PointerEvent)=>gsap.to(e.currentTarget,{x:0,y:0,duration:.35});if(fine)magnets.forEach(el=>{el.addEventListener('pointermove',magnet);el.addEventListener('pointerleave',reset)});const cursor=document.createElement('div');cursor.className='cursor-ring';cursor.setAttribute('aria-hidden','true');const move=(e:PointerEvent)=>{cursor.style.transform=`translate(${e.clientX-14}px,${e.clientY-14}px)`;cursor.style.opacity='1'};if(fine){document.body.append(cursor);window.addEventListener('pointermove',move)}return()=>{ctx.revert();gsap.ticker.remove(tick);lenis.destroy();window.removeEventListener('pointermove',move);cursor.remove();magnets.forEach(el=>{el.removeEventListener('pointermove',magnet);el.removeEventListener('pointerleave',reset);gsap.killTweensOf(el);gsap.set(el,{clearProps:'transform'})})}},[project]);
+ return <div id="top" className="app-root" ref={root}><a className="skip-link" href="#main">Skip to content</a><Navigation dark={dark} toggle={()=>setDark(v=>!v)}/><main id="main">{project?<section className="section container project-detail"><a href="#projects">← All projects</a><p className="eyebrow">PROJECT / {project.pillar}</p><h1>{project.name}</h1><h2>Overview</h2><p>{project.description}</p><h2>Technologies</h2><p>{project.tech.join(' · ')}</p><div className="projects__actions">{project.website && <a className="btn btn--primary" href={project.website} target="_blank" rel="noreferrer">Live website ↗</a>}<a className="btn" href={project.repo} target="_blank" rel="noreferrer">View repository ↗</a></div></section>:<><Header/><Showcase/><Projects/><History/><Publications/><Expertise/><Certifications/><section id="about" className="section"><div className="container"><p className="eyebrow">ABOUT</p><h2>A little about me.</h2><p className="statement">{statement.split(' ').map((word,i)=><span key={i}>{word} </span>)}</p><p>Originally from Mumbai, I completed my master's in Computer Science at UIC and my bachelor's in Information Technology with Honors in AI &amp; ML at the University of Mumbai. Outside engineering, I enjoy films and travelling.</p></div></section><Contact/></>}</main><footer className="footer">© {new Date().getFullYear()} Aditya Bagayatkar · <a href="#top">Back to top ↑</a></footer></div>;
+}

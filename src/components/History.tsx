@@ -11,11 +11,16 @@ interface TimelineItem {
 }
 
 const timeline: TimelineItem[] = [
+  { title: 'AI Engineer', org: 'KardioGenics', location: 'San Jose Bay Area', period: 'Sep 2026 – Present', bullets: [
+    'Work on domain-specific language models, parameter-efficient fine-tuning and evaluation for physiological data.',
+    'Develop patient-monitoring applications and cloud inference workflows using React, FastAPI, Vertex AI and Cloud Run.',
+    'Work with streaming data, structured outputs, validation and deployment monitoring.'
+  ] },
   {
     title: 'MS in Computer Science',
     org: 'University of Illinois Chicago',
     location: 'Chicago, IL, USA',
-    period: 'Aug 2024 – Present',
+    period: 'Aug 2024 – May 2026 · Graduated',
     bullets: [
       'Focus: NLP, IR, Spiking Neural Networks, Privacy-Preserving Systems',
       'Projects: RAG Course Lab, LLM Probing Lab, Graph-RAG News Explorer',
@@ -27,15 +32,15 @@ const timeline: TimelineItem[] = [
     location: 'Mumbai, India',
     period: 'Aug 2020 – May 2024',
     bullets: [
-      'Graduated with strong foundation in ML, systems, and full-stack development',
-      'Built multiple production-grade academic projects across web, ML, and security',
+      'Studied information technology with an honors specialization in AI and machine learning',
+      'Built academic projects in web development, machine learning and security',
     ],
   },
   {
     title: 'Full Stack Developer Intern',
     org: 'CPulser Pvt. Ltd.',
     location: 'Mumbai, India',
-    period: 'Dec 2022 – Jan 2023',
+    period: 'Dec 2022 – Dec 2023',
     bullets: [
       'Engineered Django & MERN based platforms with secure payment integration',
       'Set up CI/CD, Dockerised services, and contributed to architectural decisions',
@@ -59,8 +64,7 @@ const History: React.FC = () => {
       <div className="container">
         <h2 className="section-title">Career & Education Timeline</h2>
         <p className="section-subtitle">
-          A quick snapshot of how I grew from <strong>undergrad builder</strong> to{' '}
-          <strong>graduate researcher & systems engineer</strong>.
+          My work and academic background.
         </p>
 
         <div className="history__timeline">

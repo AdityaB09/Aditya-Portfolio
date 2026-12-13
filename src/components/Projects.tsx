@@ -2,22 +2,25 @@ import React, { useMemo, useState } from 'react';
 import SectionWrapper from './SectionWrapper';
 import '../assets/styles/Projects.scss';
 
-type Pillar = 'NLP & RAG' | 'Healthcare & Clinical' | 'Security & ORAM' | 'Dashboards & .NET';
+type Pillar = 'NLP & RAG' | 'Healthcare & Clinical' | 'Security & ORAM' | 'Dashboards & .NET' | 'Developer Tools';
 
 interface Project {
   name: string;
   repo: string;
+  website?: string;
   description: string;
   tech: string[];
   pillar: Pillar;
 }
 
-const PROJECTS: Project[] = [
+export const PROJECTS: Project[] = [
+  { name: 'TraceLens', website: 'https://tracelens-aditya.netlify.app', repo: 'https://github.com/AdityaB09/TraceLens', description: 'Explore software dependencies using Roslyn code analysis, Neo4j and an interactive graph interface.', tech: ['C#', '.NET 8', 'Roslyn', 'Neo4j', 'React'], pillar: 'Developer Tools' },
+  { name: 'StreamShield', repo: 'https://github.com/AdityaB09/StreamShield', description: 'Detect and anonymize sensitive text using configurable privacy policies and NLP.', tech: ['Java', 'NLP', 'PostgreSQL', 'React'], pillar: 'Security & ORAM' },
   {
-    name: 'RAG Scope · NLP-424 Project',
+    name: 'RAG Scope · NLP-424 Project', website: 'https://rag-scope-frontend.vercel.app',
     repo: 'https://github.com/AdityaB09/RAG-NLP-424-Project',
     description:
-      'Full RAG lab for UIC CS421 – compare BM25, dense retrieval and hybrid RAG over NLP lecture PDFs with beautiful dashboards.',
+      'Compares BM25, dense and hybrid retrieval over NLP lecture PDFs.',
     tech: ['Python', 'FastAPI', 'React', 'Docker', 'pgvector'],
     pillar: 'NLP & RAG',
   },
@@ -25,7 +28,7 @@ const PROJECTS: Project[] = [
     name: 'IR LLM Probing Lab',
     repo: 'https://github.com/AdityaB09/IR_LLM_Probing_Flask',
     description:
-      'Flask + React lab to probe LLM representations using Amazon Reviews, sarcasm, fake news and hate-speech datasets with rich visual analytics.',
+      'Flask + React lab to probe LLM representations using Amazon Reviews, sarcasm, fake news and hate-speech datasets.',
     tech: ['Python', 'Flask', 'Transformers', 'React'],
     pillar: 'NLP & RAG',
   },
@@ -33,12 +36,12 @@ const PROJECTS: Project[] = [
     name: 'Graph-RAG News Explorer',
     repo: 'https://github.com/AdityaB09/graph-rag-news-explorer',
     description:
-      'Knowledge-graph driven RAG exploration over news articles with interactive graph visualisation and multi-hop question answering.',
+      'Knowledge-graph retrieval over news articles with interactive graph visualisation and multi-hop question answering.',
     tech: ['Python', 'NetworkX', 'FastAPI', 'React'],
     pillar: 'NLP & RAG',
   },
   {
-    name: 'CDRI – Cross-Domain Review Intelligence',
+    name: 'CDRI – Cross-Domain Review Intelligence', website: 'https://cross-domain-review-intelligence.vercel.app',
     repo: 'https://github.com/AdityaB09/Cross-Domain-Review-Intelligence',
     description:
       'Cross-domain sentiment engine that learns from one domain (e.g., drugs) and transfers to others (e.g., movies, electronics).',
@@ -46,7 +49,7 @@ const PROJECTS: Project[] = [
     pillar: 'NLP & RAG',
   },
   {
-    name: 'MediScope (.NET)',
+    name: 'MediScope (.NET)', website: 'https://mediscope-aditya.netlify.app',
     repo: 'https://github.com/AdityaB09/MediScope',
     description:
       'C#/.NET interactive dashboard for patient journeys, with timelines, risk ribbons, and drill-down into encounters.',
@@ -54,7 +57,7 @@ const PROJECTS: Project[] = [
     pillar: 'Dashboards & .NET',
   },
   {
-    name: 'WardViz-J',
+    name: 'WardViz-J', website: 'https://wardviz.netlify.app',
     repo: 'https://github.com/AdityaB09/WardViz-J',
     description:
       'Java-based hospital ward visualiser that turns raw EHR events into interactive timelines per patient.',
@@ -62,7 +65,7 @@ const PROJECTS: Project[] = [
     pillar: 'Healthcare & Clinical',
   },
   {
-    name: 'TrialBridge-J',
+    name: 'TrialBridge-J', website: 'https://trialbridge-j.netlify.app',
     repo: 'https://github.com/AdityaB09/TrialBridge-J',
     description:
       'Java clinical-trial matcher that aligns patient trajectories to trial inclusion / exclusion criteria.',
@@ -86,24 +89,24 @@ const PROJECTS: Project[] = [
     pillar: 'Security & ORAM',
   },
   {
-    name: 'LawLens-G',
+    name: 'LawLens-G', website: 'https://law-lens-g.vercel.app',
     repo: 'https://github.com/AdityaB09/LawLens-G',
     description:
       'Go-based contract risk explorer – uploads PDFs, extracts clauses, scores risk and renders heatmaps over clauses & documents.',
-    tech: ['Go', 'Fiber', 'Postgres', 'React'],
+    tech: ['Go', 'Gin', 'GORM', 'PostgreSQL', 'Next.js'],
     pillar: 'NLP & RAG',
   },
   {
-    name: 'AdherenceLens-G',
+    name: 'AdherenceLens-G', website: 'https://adherence-lens.vercel.app',
     repo: 'https://github.com/AdityaB09/AdherenceLens-G',
     description:
       'Go backend that powers an adherence coach for medications, combining schedule analytics with conversational recommendations.',
-    tech: ['Go', 'Fiber', 'Postgres', 'React'],
+    tech: ['Go', 'Gin', 'GORM', 'PostgreSQL', 'Next.js'],
     pillar: 'Healthcare & Clinical',
   },
   {
-    name: 'BubblePanel',
-    repo: 'https://github.com/AdityaB09/BubblePanel',
+    name: 'BubblePanel', website: 'https://bubblebeta.netlify.app',
+    repo: 'https://github.com/AdityaB09/BubblePanel-WebUI',
     description:
       'Vision system for manga/comic panels with OCR-driven bubble detection and a React frontend for interactive exploration.',
     tech: ['Python', 'OpenCV', 'Tesseract', 'React'],
@@ -111,7 +114,7 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const PILLARS: Pillar[] = ['NLP & RAG', 'Healthcare & Clinical', 'Security & ORAM', 'Dashboards & .NET'];
+const PILLARS: Pillar[] = ['NLP & RAG', 'Healthcare & Clinical', 'Security & ORAM', 'Dashboards & .NET', 'Developer Tools'];
 
 const Projects: React.FC = () => {
   const [activePillar, setActivePillar] = useState<Pillar | 'All'>('All');
@@ -124,17 +127,16 @@ const Projects: React.FC = () => {
   return (
     <SectionWrapper id="projects" className="projects">
       <div className="container">
-        <h2 className="section-title">Flagship Projects</h2>
+        <h2 className="section-title">Projects</h2>
         <p className="section-subtitle">
-          A curated set of systems that show my range across{' '}
-          <strong>NLP/RAG, healthcare, security, and .NET dashboards.</strong>
+          Academic projects, independent experiments and applications.
         </p>
 
         <div className="projects__filters">
           <button
             type="button"
             className={`pill ${activePillar === 'All' ? 'pill--active' : ''}`}
-            onClick={() => setActivePillar('All')}
+            aria-pressed={activePillar === 'All'} onClick={() => setActivePillar('All')}
           >
             All
           </button>
@@ -143,7 +145,7 @@ const Projects: React.FC = () => {
               key={pillar}
               type="button"
               className={`pill ${activePillar === pillar ? 'pill--active' : ''}`}
-              onClick={() => setActivePillar(pillar)}
+              aria-pressed={activePillar === pillar} onClick={() => setActivePillar(pillar)}
             >
               {pillar}
             </button>
@@ -153,8 +155,7 @@ const Projects: React.FC = () => {
         <div className="projects__grid">
           {filtered.map((project) => (
             <article key={project.name} className="projects__card">
-              <div className="projects__glow" />
-              <h3>{project.name}</h3>
+              <h3><a href={`#project/${encodeURIComponent(project.name)}`}>{project.name}</a></h3>
               <p className="projects__pillar">{project.pillar}</p>
               <p className="projects__description">{project.description}</p>
               <div className="projects__tech">
@@ -162,7 +163,7 @@ const Projects: React.FC = () => {
                   <span key={t}>{t}</span>
                 ))}
               </div>
-              <div className="projects__actions">
+              <div className="projects__actions">{project.website && <a href={project.website} target="_blank" rel="noreferrer">Live website ↗</a>}
                 <a href={project.repo} target="_blank" rel="noreferrer">
                   View on GitHub
                 </a>
