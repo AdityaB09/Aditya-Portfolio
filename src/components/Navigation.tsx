@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {PROJECTS} from './Projects';
 import '../assets/styles/Navigation.scss';
-const sections=[['work','Work'],['history','Experience'],['publications','Research'],['about','About'],['contact','Contact']];
+const sections=[['work','Work'],['history','Experience'],['publications','Research'],['contact','Contact']];
 export default function Navigation({dark,toggle}:{dark:boolean;toggle:()=>void}){
  const [open,setOpen]=useState(false),[query,setQuery]=useState('');const dialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();const d=dialog.current;if(d?.open)d.close();else d?.showModal()}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[]);

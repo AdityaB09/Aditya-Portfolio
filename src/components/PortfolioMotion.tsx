@@ -23,10 +23,8 @@ export function usePortfolioMotion(root:React.RefObject<HTMLDivElement>,detail:s
       const tick=(t:number)=>lenis.raf(t*1000);
       gsap.ticker.add(tick);
       const ctx=gsap.context(()=>{
-        gsap.from('.motion-word > span',{yPercent:105,opacity:0,duration:.85,ease:'power3.out',stagger:.035,clearProps:'all'});
-        gsap.from('.hero__left > p,.hero__cta-row,.hero__left > .social,.signal-field',{y:22,opacity:0,duration:.8,stagger:.08,delay:.25,ease:'power3.out',clearProps:'all'});
+        gsap.from('.project-detail .motion-word > span',{yPercent:105,opacity:0,duration:.85,ease:'power3.out',stagger:.035,clearProps:'all'});
         if(!detail){
-          gsap.to('.hero__left',{y:36,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
           const targets=gsap.utils.toArray<HTMLElement>('.section h2,.projects__card,.history__item,.publications__card,.expertise__card,.certs__card,.contact__inner');
           targets.forEach(el=>gsap.from(el,{y:23,opacity:.42,duration:.75,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true},clearProps:'all'}));
           const words=Array.from(scope.querySelectorAll<HTMLElement>('.statement span'));
