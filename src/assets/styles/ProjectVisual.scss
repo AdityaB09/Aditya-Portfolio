@@ -35,3 +35,21 @@
 @media(max-width:900px){.case-hero{grid-template-columns:1fr}.reel-panel .project-visual__surface{min-height:205px;padding-inline:12px}.reel-panel .flow-node strong,.project-visual--detail .flow-node strong{font-size:12px}.reel-panel .flow-node small,.project-visual--detail .flow-node small{font-size:9px}}
 @media(max-width:480px){.project-visual__surface,.case-hero .project-visual--detail .project-visual__surface{padding-inline:10px;min-height:185px}.project-visual__label{font-size:8px}.project-visual__flow{grid-template-columns:minmax(0,1fr) 13px minmax(0,1fr) 13px minmax(0,1fr)}.flow-node{min-height:66px}.flow-node strong{font-size:11px}.flow-node small{font-size:8px}.case-stage-grid{grid-template-columns:1fr;gap:0}.reel-panel .flow-node strong,.project-visual--detail .flow-node strong{font-size:11px}.reel-panel .flow-node small,.project-visual--detail .flow-node small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.flow-node,.flow-link__beam{animation:none!important}.flow-link__beam{display:none}}
+
+/* Signature: one flowing signal, three unboxed stations, no copied pipeline arrows. */
+.project-visual__surface{background:var(--surface);border-radius:14px;min-height:206px;padding-top:46px}
+.project-visual__surface::before{opacity:.13;background-size:24px 24px;mask-image:linear-gradient(135deg,#000,transparent 78%)}
+.project-visual__label{font-family:system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.025em;color:var(--muted);text-transform:none}
+.project-visual__flow,.project-visual--detail .project-visual__flow,.case-hero .project-visual--detail .project-visual__flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.signal-path{grid-column:1/-1;width:100%;height:auto;display:block;overflow:visible;color:var(--art-accent)}
+.signal-path__base,.signal-path__travel,.signal-stem{fill:none;stroke:currentColor;stroke-width:1.25;opacity:.5}
+.signal-path__travel{stroke-width:2.6;stroke-dasharray:10 90;stroke-dashoffset:0;opacity:1;stroke-linecap:round;animation:signature-flow 4s linear infinite}
+.signal-station{fill:var(--surface);stroke:currentColor;stroke-width:1.2}.signal-core{fill:currentColor}.signal-stem{opacity:.3;stroke-dasharray:2 4}
+.flow-node,.reel-panel .flow-node,.project-visual--detail .flow-node{min-height:58px;justify-content:flex-start;gap:5px;border:0;background:transparent;border-radius:0;padding:2px 4px 8px;animation:station-light 4s ease-in-out infinite;box-shadow:none}
+.flow-node strong{font-weight:600}.flow-node small{font-family:inherit;letter-spacing:0;font-size:10px}
+.flow-node--1{animation-delay:1.3s}.flow-node--2{animation-delay:2.6s}
+@keyframes signature-flow{to{stroke-dashoffset:-100}}
+@keyframes station-light{0%,100%{opacity:.76}20%{opacity:1}45%{opacity:.76}}
+.is-offscreen .signal-path__travel{animation-play-state:paused}
+@media(max-width:480px){.project-visual__label{font-size:10px}.flow-node small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.signal-path__travel,.flow-node{animation:none!important}.signal-path__travel{display:none}.flow-node{opacity:1}}

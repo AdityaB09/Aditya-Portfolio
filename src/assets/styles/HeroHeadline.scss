@@ -1,0 +1,8 @@
+.hero h1.signature-headline{font-size:clamp(2.55rem,4.1vw,4.25rem);font-weight:650;line-height:1.13;letter-spacing:-.045em;color:var(--text);max-width:100%;margin-bottom:24px;text-wrap:balance}
+.headline-word{display:inline-block;white-space:nowrap}
+.headline-char{display:inline-block;animation:headline-arrive .58s cubic-bezier(.18,.7,.2,1) both;animation-delay:calc(.14s + var(--char-index)*.048s)}
+@keyframes headline-arrive{from{opacity:0;transform:translateX(.52em);filter:blur(3px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
+@media(max-width:480px){.hero h1.signature-headline{font-size:clamp(2.25rem,9.5vw,3rem);letter-spacing:-.04em}}
+@media(prefers-reduced-motion:reduce){.headline-char{animation:none;opacity:1;transform:none;filter:none}}
+
+.hero__signature{grid-column:1/-1;min-width:0}.hero__signature .signature-headline{margin-bottom:0}.hero__content{row-gap:24px}.hero__signature .eyebrow{margin-bottom:16px}@media(min-width:900px){.hero__signature .signature-headline{font-size:clamp(2.8rem,4.4vw,4.25rem)}}

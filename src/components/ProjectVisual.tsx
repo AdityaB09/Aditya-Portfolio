@@ -36,18 +36,26 @@ function FlowArtwork({name,detail=false}:{name:string;detail?:boolean}) {
     return ()=>observer.disconnect();
   },[]);
   if(!flow)return null;
+  const index=Object.keys(FLOWS).indexOf(name);
+  const names=['Source intelligence','Privacy processing','Document retrieval','Representation study','News relationships','Domain transfer','Clinical analytics','Patient timeline','Eligibility matching','Neural evaluation','Oblivious access','Contract intelligence','Medication analysis','Visual transcription'];
+  // Each project uses an individual signal contour; these lines describe flow, not measurements.
+  const contours=[-27,21,-12,30,-32,12,-22,25,-16,34,-9,18,-30,10];
+  const a=contours[index],b=contours[(index+5)%contours.length];
+  const path=`M80 43 C116 43 120 ${43+a} 160 ${43+a} S204 43 240 43 S280 ${43+b} 320 ${43+b} S364 43 400 43`;
   return <div ref={ref} className={`project-visual${detail?' project-visual--detail':''}`} data-project-visual={name}>
     <div className="project-visual__surface" role="img" aria-label={`${name} workflow: ${flow.stages.map(s=>s.join(', ')).join('; ')}`}>
-      <span className="project-visual__label" aria-hidden="true">{flow.label}</span>
+      <span className="project-visual__label" aria-hidden="true">{names[index]}</span>
       <div className="project-visual__flow" aria-hidden="true">
-        {flow.stages.map(([title,sub],i)=><React.Fragment key={title}>
-          {i>0&&<span className={`flow-link flow-link--${i}`}><span className="flow-link__beam"/><span className="flow-link__arrow">›</span></span>}
-          <div className={`flow-node flow-node--${i}`}><strong>{title}</strong><small>{sub}</small></div>
-        </React.Fragment>)}
+        <svg className="signal-path" viewBox="0 0 480 86" focusable="false">
+          <path className="signal-path__base" d={path}/><path className="signal-path__travel" d={path} pathLength="100"/>
+          {[80,240,400].map((x,i)=><g key={x}><circle className={`signal-station station-${i}`} cx={x} cy="43" r="12"/><circle className="signal-core" cx={x} cy="43" r="3"/><path className="signal-stem" d={`M${x} 56v24`}/></g>)}
+        </svg>
+        {flow.stages.map(([title,sub],i)=><div key={title} className={`flow-node flow-node--${i}`}><strong>{title}</strong><small>{sub}</small></div>)}
       </div>
     </div>
   </div>;
 }
+
 export default function ProjectVisual({name,detail=false}:{name:string;detail?:boolean}){
   return detail?<FlowArtwork name={name} detail/>:<a className="project-visual-link" href={projectHref(name)} aria-label={`Explore ${name}`}><FlowArtwork name={name}/></a>;
 }

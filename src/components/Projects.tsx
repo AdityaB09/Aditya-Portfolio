@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
     pillar: 'NLP & RAG',
   },
   {
-    name: 'Graph-RAG News Explorer',
+    name: 'Graph-RAG News Explorer', website: 'https://graph-rag-news-explorer.vercel.app',
     repo: 'https://github.com/AdityaB09/graph-rag-news-explorer',
     description:
       'Knowledge-graph retrieval over news articles with interactive graph visualisation and multi-hop question answering.',
