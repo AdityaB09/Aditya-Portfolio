@@ -1,3 +1,4 @@
+import ProjectMetrics from './ProjectMetrics';
 import React, { useMemo, useState } from 'react';
 import SectionWrapper from './SectionWrapper';
 import ProjectVisual from './ProjectVisual';
@@ -156,7 +157,7 @@ const Projects: React.FC = () => {
         <div className="projects__grid">
           {filtered.map((project) => (
             <article key={project.name} className="projects__card">
-              <ProjectVisual name={project.name}/><h3><a href={`#project/${encodeURIComponent(project.name)}`}>{project.name}</a></h3>
+              <ProjectVisual name={project.name}/><ProjectMetrics name={project.name}/><h3><a href={`#project/${encodeURIComponent(project.name)}`}>{project.name}</a></h3>
               <p className="projects__pillar">{project.pillar}</p>
               <p className="projects__description">{project.description}</p>
               <div className="projects__tech">

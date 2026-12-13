@@ -1,3 +1,4 @@
+import ProjectMetrics, {EngineeringEvidence} from './ProjectMetrics';
 import React from 'react';
 import '../assets/styles/CaseStudy.scss';
 export type CaseData = [string,string,string,string[],string[],string];
@@ -6,9 +7,9 @@ export default function CaseStudy({name}:{name:string}) {
   const c=cases[name]; if(!c)return null;
   return <div className="case-body" data-case-study={name}>
     <aside className="case-index"><p className="eyebrow">PROJECT BRIEF</p><strong>{c[0]}</strong><p>Problem · implementation · capabilities · engineering decisions</p></aside>
-    <div className="case-content">
+    <div className="case-content"><ProjectMetrics name={name} full/>
       <section><p className="eyebrow">01 / PROBLEM</p><h2>What I wanted to solve.</h2><p>{c[1]}</p></section>
-      <section><p className="eyebrow">02 / IMPLEMENTATION</p><h2>How the system works.</h2><p>{c[2]}</p></section>
+      <section><p className="eyebrow">02 / IMPLEMENTATION</p><h2>How the system works.</h2><p>{c[2]}</p><EngineeringEvidence name={name}/></section>
       <section><p className="eyebrow">03 / CAPABILITIES</p><h2>Inside the application.</h2><div className="case-capabilities">{c[3].map((x,i)=><article key={x}><span>0{i+1}</span><h3>{x}</h3></article>)}</div></section>
       <section><p className="eyebrow">04 / ENGINEERING</p><h2>Technical decisions.</h2><ul>{c[4].map(x=><li key={x}>{x}</li>)}</ul></section>
       <section><p className="eyebrow">05 / EXPLORATION</p><h2>Explore the system.</h2><p>{c[5]}</p></section>

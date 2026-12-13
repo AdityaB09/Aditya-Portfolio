@@ -12,7 +12,7 @@ interface TimelineItem {
 
 const timeline: TimelineItem[] = [
   { title: 'AI Engineer', org: 'KardioGenics', location: 'San Jose Bay Area', period: 'Sep 2026 – Present', bullets: [
-    'Work on domain-specific language models, parameter-efficient fine-tuning and evaluation for physiological data.',
+    'Work on language models, parameter-efficient fine-tuning and evaluation for physiological data.',
     'Develop patient-monitoring applications and cloud inference workflows using React, FastAPI, Vertex AI and Cloud Run.',
     'Work with streaming data, structured outputs, validation and deployment monitoring.'
   ] },

@@ -1,8 +1,11 @@
-.hero h1.signature-headline{font-size:clamp(2.55rem,4.1vw,4.25rem);font-weight:650;line-height:1.13;letter-spacing:-.045em;color:var(--text);max-width:100%;margin-bottom:24px;text-wrap:balance}
-.headline-word{display:inline-block;white-space:nowrap}
-.headline-char{display:inline-block;animation:headline-arrive .58s cubic-bezier(.18,.7,.2,1) both;animation-delay:calc(.14s + var(--char-index)*.048s)}
-@keyframes headline-arrive{from{opacity:0;transform:translateX(.52em);filter:blur(3px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
-@media(max-width:480px){.hero h1.signature-headline{font-size:clamp(2.25rem,9.5vw,3rem);letter-spacing:-.04em}}
-@media(prefers-reduced-motion:reduce){.headline-char{animation:none;opacity:1;transform:none;filter:none}}
+.hero.hero.section{padding-block:clamp(44px,6vw,88px)}
+.hero .hero__content{grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero__left{min-width:0}.hero__left .eyebrow{margin-bottom:18px}
+.hero h1.signature-headline{font-size:clamp(2.2rem,4.5vw,4.6rem);font-weight:700;line-height:1.1;letter-spacing:-.042em;color:var(--text);margin:0 0 24px;max-width:100%;text-wrap:balance}
+.headline-word{display:inline-block;white-space:nowrap}.headline-char{display:inline-block;animation:headline-arrive .65s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(.04s + var(--char-index)*.038s)}
+@keyframes headline-arrive{from{opacity:0;transform:translateX(.35em)}to{opacity:1;transform:translateX(0)}}
+.hero .signal-field{min-width:0}.hero .signal-field canvas{height:clamp(290px,35vw,460px);width:100%;display:block}
+@media(max-width:899px){.hero .hero__content{grid-template-columns:1fr;gap:24px}.hero .signal-field canvas{height:270px}.hero h1.signature-headline{font-size:clamp(2.1rem,6.3vw,3.45rem)}}
+@media(prefers-reduced-motion:reduce){.headline-char{animation:none!important;opacity:1;transform:none}}
 
-.hero__signature{grid-column:1/-1;min-width:0}.hero__signature .signature-headline{margin-bottom:0}.hero__content{row-gap:24px}.hero__signature .eyebrow{margin-bottom:16px}@media(min-width:900px){.hero__signature .signature-headline{font-size:clamp(2.8rem,4.4vw,4.25rem)}}
+.headline-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
