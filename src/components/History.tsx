@@ -40,7 +40,7 @@ const timeline: TimelineItem[] = [
     title: 'Full Stack Developer Intern',
     org: 'CPulser Pvt. Ltd.',
     location: 'Mumbai, India',
-    period: 'Dec 2022 – Dec 2023',
+    period: 'Dec 2022 – Jan 2023',
     bullets: [
       'Engineered Django & MERN based platforms with secure payment integration',
       'Set up CI/CD, Dockerised services, and contributed to architectural decisions',
